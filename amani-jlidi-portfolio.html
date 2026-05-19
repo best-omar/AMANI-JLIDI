@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amani Jlidi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08070A;
+  --bg2:#0F0E12;
+  --bg3:#161419;
+  --gold:#C9A96E;
+  --gold2:#E2C48A;
+  --cream:#F0EAE0;
+  --muted:#7A7480;
+  --border:rgba(201,169,110,0.18);
+  --card:rgba(22,20,25,0.9);
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Jost',sans-serif;
+  --font-ar:'Noto Naskh Arabic',serif;
+  --radius:12px;
+  --transition:0.45s cubic-bezier(0.16,1,0.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg);color:var(--cream);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
+[lang="ar"] body,[dir="rtl"] body{font-family:var(--font-ar);}
+[dir="rtl"] *{letter-spacing:0 !important;}
+
+/* NOISE TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* TYPOGRAPHY */
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.2;}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{font-family:var(--font-ar);font-weight:700;}
+
+/* LAYOUT */
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+section{padding:7rem 0;position:relative;}
+
+/* SECTION LABELS */
+.label{
+  font-family:var(--font-body);font-size:.7rem;font-weight:600;
+  letter-spacing:.25em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;
+}
+.label::after{content:'';flex:1;height:1px;background:var(--border);max-width:80px;}
+[dir="rtl"] .label{flex-direction:row-reverse;}
+[dir="rtl"] .label::after{margin-right:0;margin-left:0;}
+
+/* ──────── NAV ──────── */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  padding:.9rem 1.5rem;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(8,7,10,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);transition:var(--transition);
+}
+.nav-logo{
+  font-family:var(--font-display);font-size:1.4rem;font-weight:700;
+  color:var(--gold);letter-spacing:.05em;cursor:default;
+  display:flex;align-items:center;gap:.5rem;
+}
+.nav-logo span{
+  width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;color:var(--gold);
+}
+.nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none;}
+.nav-links a{
+  font-size:.78rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);text-decoration:none;
+  transition:color .3s;position:relative;
+}
+.nav-links a:hover{color:var(--cream);}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover::after{width:100%;}
+[dir="rtl"] .nav-links a::after{left:auto;right:0;}
+
+/* LANG SWITCHER */
+.lang-switcher{display:flex;gap:.3rem;align-items:center;}
+.lang-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-family:var(--font-body);font-size:.7rem;
+  font-weight:600;letter-spacing:.1em;padding:.3rem .6rem;
+  border-radius:4px;cursor:pointer;transition:all .3s;
+}
+.lang-btn:hover,.lang-btn.active{
+  background:var(--gold);color:var(--bg);border-color:var(--gold);
+}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.3rem;}
+.hamburger span{width:22px;height:1.5px;background:var(--cream);transition:var(--transition);}
+
+/* ──────── HERO ──────── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:5rem;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 70% 40%,rgba(201,169,110,.07) 0%,transparent 70%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr auto;gap:4rem;
+  align-items:center;width:100%;
+}
+.hero-eyebrow{
+  font-size:.75rem;font-weight:500;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);}
+[dir="rtl"] .hero-eyebrow{flex-direction:row-reverse;}
+[dir="rtl"] .hero-eyebrow::before{margin-right:0;}
+.hero-name{
+  font-size:clamp(3rem,7vw,5.5rem);font-weight:700;
+  color:var(--cream);line-height:1;margin-bottom:.75rem;
+  font-family:var(--font-display);
+}
+[dir="rtl"] .hero-name{font-family:var(--font-ar);}
+.hero-title{
+  font-size:clamp(1rem,2.5vw,1.4rem);font-weight:300;
+  color:var(--gold2);margin-bottom:.75rem;font-family:var(--font-display);font-style:italic;
+}
+[dir="rtl"] .hero-title{font-family:var(--font-ar);font-style:normal;}
+.hero-sub{
+  font-size:.9rem;color:var(--muted);margin-bottom:2.5rem;
+  letter-spacing:.05em;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 2rem;border-radius:var(--radius);font-family:var(--font-body);
+  font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;transition:all .35s;border:none;
+}
+.btn-primary{
+  background:var(--gold);color:var(--bg);
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,169,110,.3);}
+.btn-outline{
+  background:transparent;color:var(--cream);border:1px solid var(--border);
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+
+/* AVATAR */
+.hero-photo{
+  width:200px;height:260px;flex-shrink:0;
+  border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;position:relative;overflow:hidden;
+}
+.hero-photo::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,169,110,.08),transparent);
+}
+.avatar-initials{
+  font-family:var(--font-display);font-size:3.5rem;font-weight:700;
+  color:var(--gold);z-index:1;
+}
+.avatar-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);z-index:1;}
+.hero-photo-ring{
+  position:absolute;inset:-1px;border-radius:calc(var(--radius)+1px);
+  border:1px solid var(--gold);opacity:.4;
+}
+.scroll-indicator{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--muted);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  animation:bounce 2s infinite;
+}
+.scroll-indicator::after{
+  content:'';width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-6px);}}
+
+/* ──────── ABOUT ──────── */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.2rem;font-size:.95rem;}
+.about-title{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1.5rem;color:var(--cream);
+  font-family:var(--font-display);
+}
+[dir="rtl"] .about-title{font-family:var(--font-ar);}
+.about-title em{color:var(--gold);font-style:italic;}
+[dir="rtl"] .about-title em{font-style:normal;}
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;text-align:center;
+  transition:var(--transition);
+}
+.stat-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.stat-value{
+  font-family:var(--font-display);font-size:2.5rem;font-weight:700;
+  color:var(--gold);display:block;
+}
+.stat-label{font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem;}
+.about-portrait{
+  background:linear-gradient(160deg,var(--bg3),var(--bg));
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:2.5rem;position:relative;
+}
+.about-portrait::before{
+  content:'« ';font-family:var(--font-display);font-size:8rem;color:var(--gold);
+  opacity:.08;position:absolute;top:-1rem;left:1rem;line-height:1;
+  font-weight:700;
+}
+[dir="rtl"] .about-portrait::before{left:auto;right:1rem;content:'»';}
+.about-quote{
+  font-family:var(--font-display);font-size:1.35rem;font-style:italic;
+  color:var(--cream);line-height:1.7;position:relative;z-index:1;
+}
+[dir="rtl"] .about-quote{font-family:var(--font-ar);font-style:normal;}
+.about-quote-author{
+  margin-top:1.5rem;font-size:.75rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold);
+}
+.about-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+.tag{
+  background:rgba(201,169,110,.08);border:1px solid var(--border);
+  color:var(--gold);font-size:.7rem;font-weight:500;letter-spacing:.08em;
+  padding:.35rem .8rem;border-radius:100px;transition:.3s;
+}
+.tag:hover{background:rgba(201,169,110,.15);}
+
+/* ──────── SKILLS ──────── */
+#skills{background:var(--bg);}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem;transition:var(--transition);
+}
+.skill-card:hover{border-color:var(--gold);box-shadow:0 0 30px rgba(201,169,110,.06);}
+.skill-card-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;}
+.skill-icon{
+  width:36px;height:36px;background:rgba(201,169,110,.1);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--gold);flex-shrink:0;
+}
+.skill-card-name{font-family:var(--font-display);font-size:1.1rem;color:var(--cream);}
+[dir="rtl"] .skill-card-name{font-family:var(--font-ar);}
+.skill-bar-wrap{margin-bottom:1.2rem;}
+.skill-bar-label{display:flex;justify-content:space-between;margin-bottom:.4rem;}
+.skill-bar-label span:first-child{font-size:.75rem;color:var(--muted);}
+.skill-bar-label span:last-child{font-size:.75rem;color:var(--gold);}
+.skill-bar-bg{background:rgba(255,255,255,.05);border-radius:100px;height:3px;overflow:hidden;}
+.skill-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:100px;width:0;transition:width 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.skill-tags .tag{font-size:.65rem;}
+
+/* LANGUAGES */
+.lang-section{margin-top:3rem;}
+.lang-title{font-family:var(--font-display);font-size:1.5rem;color:var(--cream);margin-bottom:1.5rem;}
+[dir="rtl"] .lang-title{font-family:var(--font-ar);}
+.lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.lang-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:.3s;
+}
+.lang-card:hover{border-color:var(--gold);}
+.lang-flag{
+  width:40px;height:40px;border-radius:50%;background:rgba(201,169,110,.1);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.lang-info{flex:1;}
+.lang-name{font-weight:600;font-size:.85rem;color:var(--cream);}
+.lang-level{font-size:.7rem;color:var(--muted);margin-bottom:.5rem;}
+.lang-dots{display:flex;gap:.3rem;}
+.lang-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--gold);transition:.3s;
+}
+.lang-dot.empty{background:rgba(255,255,255,.08);}
+
+/* ──────── EXPERIENCE ──────── */
+#experience{background:var(--bg2);}
+.timeline{position:relative;margin-top:3rem;}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--border),var(--border),transparent);
+}
+[dir="rtl"] .timeline::before{left:auto;right:0;}
+.timeline-item{
+  padding-left:2.5rem;margin-bottom:3rem;position:relative;
+  opacity:0;transform:translateY(20px);transition:var(--transition);
+}
+[dir="rtl"] .timeline-item{padding-left:0;padding-right:2.5rem;}
+.timeline-item.visible{opacity:1;transform:translateY(0);}
+.timeline-dot{
+  position:absolute;left:-6px;top:1.5rem;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--bg2);border:2px solid var(--gold);
+}
+[dir="rtl"] .timeline-dot{left:auto;right:-6px;}
+.timeline-dot.current{background:var(--gold);}
+.exp-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem;transition:var(--transition);
+}
+.exp-card:hover{border-color:rgba(201,169,110,.4);transform:translateX(4px);}
+[dir="rtl"] .exp-card:hover{transform:translateX(-4px);}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem;}
+.exp-role{font-family:var(--font-display);font-size:1.3rem;color:var(--cream);}
+[dir="rtl"] .exp-role{font-family:var(--font-ar);}
+.exp-badge{
+  background:rgba(201,169,110,.1);border:1px solid var(--border);
+  color:var(--gold);font-size:.65rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;padding:.3rem .75rem;border-radius:100px;white-space:nowrap;
+}
+.exp-badge.current{background:rgba(201,169,110,.2);border-color:var(--gold);}
+.exp-company{font-size:.9rem;color:var(--gold);font-weight:500;margin-bottom:.25rem;}
+.exp-meta{font-size:.75rem;color:var(--muted);margin-bottom:1rem;display:flex;gap:1rem;flex-wrap:wrap;}
+.exp-meta span{display:flex;align-items:center;gap:.35rem;}
+.exp-points{list-style:none;}
+.exp-points li{
+  font-size:.85rem;color:var(--muted);padding:.4rem 0;
+  display:flex;align-items:flex-start;gap:.75rem;line-height:1.6;
+}
+.exp-points li::before{content:'—';color:var(--gold);flex-shrink:0;margin-top:1px;}
+[dir="rtl"] .exp-points li{flex-direction:row-reverse;}
+[dir="rtl"] .exp-points li::before{content:'—';}
+
+/* ──────── EDUCATION ──────── */
+#education{background:var(--bg);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.75rem;transition:var(--transition);
+  display:flex;flex-direction:column;gap:.5rem;position:relative;overflow:hidden;
+}
+.edu-card::before{
+  content:'';position:absolute;top:0;left:0;width:3px;height:0;
+  background:var(--gold);transition:height .5s;
+}
+[dir="rtl"] .edu-card::before{left:auto;right:0;}
+.edu-card:hover::before{height:100%;}
+.edu-card:hover{border-color:rgba(201,169,110,.3);}
+.edu-year{
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+}
+.edu-degree{font-family:var(--font-display);font-size:1.05rem;color:var(--cream);}
+[dir="rtl"] .edu-degree{font-family:var(--font-ar);}
+.edu-school{font-size:.8rem;color:var(--muted);}
+.edu-desc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:.25rem;}
+
+/* ──────── ACHIEVEMENTS ──────── */
+#achievements{background:var(--bg2);}
+.ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+.ach-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:2rem;transition:var(--transition);
+}
+.ach-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3);}
+.ach-icon{
+  width:48px;height:48px;background:rgba(201,169,110,.1);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  color:var(--gold);margin-bottom:1.25rem;
+}
+.ach-title{font-family:var(--font-display);font-size:1.15rem;color:var(--cream);margin-bottom:.75rem;}
+[dir="rtl"] .ach-title{font-family:var(--font-ar);}
+.ach-desc{font-size:.85rem;color:var(--muted);line-height:1.7;}
+
+/* ──────── CONTACT ──────── */
+#contact{background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;}
+.contact-info-title{font-family:var(--font-display);font-size:2rem;color:var(--cream);margin-bottom:.75rem;}
+[dir="rtl"] .contact-info-title{font-family:var(--font-ar);}
+.contact-sub{font-size:.9rem;color:var(--muted);margin-bottom:2rem;line-height:1.7;}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.contact-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem;transition:.3s;
+}
+[dir="rtl"] .contact-item{flex-direction:row-reverse;}
+.contact-item:hover{border-color:var(--gold);}
+.contact-item-icon{
+  width:38px;height:38px;background:rgba(201,169,110,.1);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--gold);flex-shrink:0;
+}
+.contact-item-text small{display:block;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem;}
+.contact-item-text a,.contact-item-text span{font-size:.85rem;color:var(--cream);text-decoration:none;transition:.3s;}
+.contact-item-text a:hover{color:var(--gold);}
+
+/* FORM */
+.contact-form{display:flex;flex-direction:column;gap:1rem;}
+.form-group{position:relative;}
+.form-group input,.form-group textarea{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--cream);font-family:var(--font-body);
+  font-size:.85rem;padding:1rem 1.2rem;outline:none;transition:.3s;
+  resize:none;
+}
+[dir="rtl"] .form-group input,[dir="rtl"] .form-group textarea{font-family:var(--font-ar);text-align:right;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted);}
+.form-group textarea{height:130px;}
+
+/* ──────── FOOTER ──────── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:3rem 0;text-align:center;
+}
+.footer-logo{
+  font-family:var(--font-display);font-size:2rem;font-weight:700;
+  color:var(--gold);margin-bottom:1rem;
+}
+.footer-social{display:flex;justify-content:center;gap:1rem;margin:1.5rem 0;}
+.social-btn{
+  width:40px;height:40px;border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:.95rem;transition:.3s;
+}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);}
+.footer-copy{font-size:.75rem;color:var(--muted);}
+
+/* ──────── ANIMATIONS ──────── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(0.16,1,0.3,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* hero entrance */
+.hero-eyebrow{animation:fadeUp .8s .2s both;}
+.hero-name{animation:fadeUp .8s .35s both;}
+.hero-title{animation:fadeUp .8s .5s both;}
+.hero-sub{animation:fadeUp .8s .65s both;}
+.hero-cta{animation:fadeUp .8s .8s both;}
+.hero-photo{animation:fadeIn 1s .6s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ──────── MOBILE ──────── */
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-photo{display:none;}
+  .about-grid,.skills-grid,.edu-grid,.ach-grid,.contact-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(3,1fr);}
+  .lang-grid{grid-template-columns:1fr;}
+  .nav-links{
+    position:fixed;top:60px;left:0;right:0;background:rgba(8,7,10,.97);
+    flex-direction:column;align-items:center;padding:2rem;gap:1.5rem;
+    transform:translateY(-100%);opacity:0;pointer-events:none;
+    transition:var(--transition);border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:all;}
+  .hamburger{display:flex;}
+  section{padding:5rem 0;}
+  .about-grid{gap:2.5rem;}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr;}
+  .hero-cta{flex-direction:column;}
+  .btn{justify-content:center;}
+}
+
+/* DIVIDER */
+.divider{
+  width:60px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);
+  margin:1.5rem 0;
+}
+[dir="rtl"] .divider{background:linear-gradient(270deg,var(--gold),transparent);}
+
+/* SECTION TITLE */
+.section-title{font-size:clamp(2rem,4vw,3rem);color:var(--cream);margin-bottom:.5rem;}
+
+/* GOLD LINE */
+.gold-line{
+  display:inline-block;position:relative;
+}
+.gold-line::after{
+  content:'';position:absolute;bottom:3px;left:0;right:0;height:2px;
+  background:var(--gold);opacity:.4;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span>AJ</span>
+    Amani Jlidi
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-i18n="nav.about">À Propos</a></li>
+    <li><a href="#skills" data-i18n="nav.skills">Compétences</a></li>
+    <li><a href="#experience" data-i18n="nav.experience">Expériences</a></li>
+    <li><a href="#education" data-i18n="nav.education">Formation</a></li>
+    <li><a href="#achievements" data-i18n="nav.achievements">Atouts</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.75rem;">
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ar')">AR</button>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow" data-i18n="hero.greeting">Bonjour, je suis</p>
+        <h1 class="hero-name">Amani Jlidi</h1>
+        <p class="hero-title" data-i18n="hero.title">Hôtesse d'Accueil &amp; Caissière Polyvalente</p>
+        <p class="hero-sub" data-i18n="hero.subtitle">Trilingue · 6+ ans d'expérience · Île-de-France</p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary" data-i18n="hero.cta">⬇ Télécharger mon CV</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="hero.contact">Me contacter</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="hero-photo-ring"></div>
+        <div class="avatar-initials">AJ</div>
+        <div class="avatar-label" data-i18n="hero.avatarLabel">Photo</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator" data-i18n="hero.scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="label" data-i18n="about.label">À Propos</p>
+        <h2 class="about-title">
+          <span class="gold-line" data-i18n="about.titleLine1">Une professionnelle</span><br/>
+          <em data-i18n="about.titleLine2">au service de l'excellence</em>
+        </h2>
+        <div class="divider"></div>
+        <p data-i18n="about.text1">Professionnelle de l'accueil dynamique et trilingue, je cumule plus de 6 ans d'expérience en gestion de flux clients et opérations de caisse dans des environnements à fort trafic.</p>
+        <p data-i18n="about.text2">Reconnue pour mon excellence relationnelle, ma rigueur organisationnelle et ma capacité d'adaptation rapide, je combine sens du service et maîtrise technique pour garantir une expérience client optimale.</p>
+        <div class="about-tags" id="aboutTags"></div>
+        <div class="stats-row" style="margin-top:2rem;">
+          <div class="stat-card reveal reveal-delay-1">
+            <span class="stat-value">6+</span>
+            <span class="stat-label" data-i18n="about.stat1">Ans d'expérience</span>
+          </div>
+          <div class="stat-card reveal reveal-delay-2">
+            <span class="stat-value">4</span>
+            <span class="stat-label" data-i18n="about.stat2">Langues</span>
+          </div>
+          <div class="stat-card reveal reveal-delay-3">
+            <span class="stat-value">3</span>
+            <span class="stat-label" data-i18n="about.stat3">Pays</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="about-portrait">
+          <p class="about-quote" data-i18n="about.quote">« L'accueil n'est pas un métier, c'est un art — celui de mettre les autres à l'aise dans n'importe quelle langue. »</p>
+          <p class="about-quote-author">— Amani Jlidi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="label reveal" data-i18n="skills.label">Compétences</p>
+    <h2 class="section-title reveal" data-i18n="skills.title">Savoir-faire &amp; Expertise</h2>
+    <div class="divider reveal"></div>
+    <div class="skills-grid" id="skillsGrid"></div>
+    <div class="lang-section reveal" style="margin-top:3rem;">
+      <h3 class="lang-title" data-i18n="skills.langTitle">Langues</h3>
+      <div class="lang-grid" id="langGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="label" data-i18n="experience.label">Expériences</p>
+    <h2 class="section-title reveal" data-i18n="experience.title">Parcours Professionnel</h2>
+    <div class="divider reveal"></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="label" data-i18n="education.label">Formation</p>
+    <h2 class="section-title reveal" data-i18n="education.title">Certifications &amp; Formation</h2>
+    <div class="divider reveal"></div>
+    <div class="edu-grid" id="eduGrid"></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <p class="label" data-i18n="achievements.label">Points Forts</p>
+    <h2 class="section-title reveal" data-i18n="achievements.title">Ce qui me distingue</h2>
+    <div class="divider reveal"></div>
+    <div class="ach-grid" id="achGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="label" data-i18n="contact.label">Contact</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2 class="contact-info-title" data-i18n="contact.title">Travaillons Ensemble</h2>
+        <p class="contact-sub" data-i18n="contact.sub">Disponible pour de nouvelles opportunités en Île-de-France</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">✉</div>
+            <div class="contact-item-text">
+              <small data-i18n="contact.emailLabel">Email</small>
+              <a href="mailto:amanijl23@outlook.fr">amanijl23@outlook.fr</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">☎</div>
+            <div class="contact-item-text">
+              <small data-i18n="contact.phoneLabel">Téléphone</small>
+              <a href="tel:+33787899627">+33 7 87 89 96 27</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">◎</div>
+            <div class="contact-item-text">
+              <small data-i18n="contact.locationLabel">Localisation</small>
+              <span>Châtenay-Malabry, 92290</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🚗</div>
+            <div class="contact-item-text">
+              <small data-i18n="contact.mobilityLabel">Mobilité</small>
+              <span data-i18n="contact.mobility">Mobile en Île-de-France · Permis B</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <div class="form-group">
+            <input type="text" data-i18n-placeholder="contact.form.name" placeholder="Votre nom" required/>
+          </div>
+          <div class="form-group">
+            <input type="email" data-i18n-placeholder="contact.form.email" placeholder="Votre email" required/>
+          </div>
+          <div class="form-group">
+            <textarea data-i18n-placeholder="contact.form.message" placeholder="Votre message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="contact.form.send">Envoyer le Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AJ</div>
+  <div class="footer-social">
+    <a href="mailto:amanijl23@outlook.fr" class="social-btn" title="Email">✉</a>
+    <a href="tel:+33787899627" class="social-btn" title="Phone">☎</a>
+    <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn">in</a>
+  </div>
+  <p class="footer-copy">
+    <span>© 2026 Amani Jlidi · </span>
+    <span data-i18n="footer.rights">Tous droits réservés</span>
+  </p>
+</footer>
+
+<script>
+/* ──────── TRANSLATIONS ──────── */
+const T = {
+  fr: {
+    "nav.about":"À Propos","nav.skills":"Compétences","nav.experience":"Expériences",
+    "nav.education":"Formation","nav.achievements":"Atouts","nav.contact":"Contact",
+    "hero.greeting":"Bonjour, je suis","hero.title":"Hôtesse d'Accueil & Caissière Polyvalente",
+    "hero.subtitle":"Trilingue · 6+ ans d'expérience · Île-de-France",
+    "hero.cta":"⬇ Télécharger mon CV","hero.contact":"Me contacter",
+    "hero.avatarLabel":"Photo","hero.scroll":"Défiler",
+    "about.label":"À Propos","about.titleLine1":"Une professionnelle",
+    "about.titleLine2":"au service de l'excellence",
+    "about.text1":"Professionnelle de l'accueil dynamique et trilingue, je cumule plus de 6 ans d'expérience en gestion de flux clients et opérations de caisse dans des environnements à fort trafic.",
+    "about.text2":"Reconnue pour mon excellence relationnelle, ma rigueur organisationnelle et ma capacité d'adaptation rapide, je combine sens du service et maîtrise technique pour garantir une expérience client optimale.",
+    "about.quote":"« L'accueil n'est pas un métier, c'est un art — celui de mettre les autres à l'aise dans n'importe quelle langue. »",
+    "about.stat1":"Ans d'expérience","about.stat2":"Langues","about.stat3":"Pays d'exp.",
+    "skills.label":"Compétences","skills.title":"Savoir-faire & Expertise","skills.langTitle":"Langues",
+    "experience.label":"Expériences","experience.title":"Parcours Professionnel",
+    "education.label":"Formation","education.title":"Certifications & Formation",
+    "achievements.label":"Points Forts","achievements.title":"Ce qui me distingue",
+    "contact.label":"Contact","contact.title":"Travaillons Ensemble",
+    "contact.sub":"Disponible pour de nouvelles opportunités en Île-de-France",
+    "contact.emailLabel":"Email","contact.phoneLabel":"Téléphone",
+    "contact.locationLabel":"Localisation","contact.mobilityLabel":"Mobilité",
+    "contact.mobility":"Mobile en Île-de-France · Permis B",
+    "contact.form.name":"Votre nom","contact.form.email":"Votre email",
+    "contact.form.message":"Votre message","contact.form.send":"Envoyer le Message",
+    "footer.rights":"Tous droits réservés"
+  },
+  en: {
+    "nav.about":"About","nav.skills":"Skills","nav.experience":"Experience",
+    "nav.education":"Education","nav.achievements":"Key Strengths","nav.contact":"Contact",
+    "hero.greeting":"Hello, I'm","hero.title":"Hospitality Professional & Cashier",
+    "hero.subtitle":"Trilingual · 6+ years experience · Île-de-France",
+    "hero.cta":"⬇ Download CV","hero.contact":"Get in Touch",
+    "hero.avatarLabel":"Photo","hero.scroll":"Scroll",
+    "about.label":"About Me","about.titleLine1":"A hospitality professional",
+    "about.titleLine2":"delivering excellence",
+    "about.text1":"Dynamic and trilingual hospitality professional with over 6 years of experience in customer flow management and cash operations in high-traffic environments.",
+    "about.text2":"Known for outstanding interpersonal skills, organizational rigor, and rapid adaptability, I combine a service-first mindset with technical expertise in PMS systems and financial management.",
+    "about.quote":"« Hospitality is not a job, it's an art — the art of making others feel at home in any language. »",
+    "about.stat1":"Years of experience","about.stat2":"Languages","about.stat3":"Countries",
+    "skills.label":"Skills","skills.title":"Expertise & Know-How","skills.langTitle":"Languages",
+    "experience.label":"Experience","experience.title":"Professional Journey",
+    "education.label":"Education","education.title":"Certifications & Training",
+    "achievements.label":"Key Strengths","achievements.title":"What sets me apart",
+    "contact.label":"Contact","contact.title":"Let's Work Together",
+    "contact.sub":"Open to new opportunities in Île-de-France",
+    "contact.emailLabel":"Email","contact.phoneLabel":"Phone",
+    "contact.locationLabel":"Location","contact.mobilityLabel":"Mobility",
+    "contact.mobility":"Mobile across Île-de-France · Driver's License",
+    "contact.form.name":"Your name","contact.form.email":"Your email",
+    "contact.form.message":"Your message","contact.form.send":"Send Message",
+    "footer.rights":"All rights reserved"
+  },
+  ar: {
+    "nav.about":"حول","nav.skills":"المهارات","nav.experience":"الخبرات",
+    "nav.education":"التعليم","nav.achievements":"المميزات","nav.contact":"التواصل",
+    "hero.greeting":"مرحباً، أنا","hero.title":"مضيفة استقبال وأمينة صندوق",
+    "hero.subtitle":"متعددة اللغات · أكثر من 6 سنوات خبرة · إيل-دو-فرانس",
+    "hero.cta":"⬇ تحميل السيرة الذاتية","hero.contact":"تواصل معي",
+    "hero.avatarLabel":"صورة","hero.scroll":"تمرير",
+    "about.label":"من أنا","about.titleLine1":"محترفة في الاستقبال",
+    "about.titleLine2":"في خدمة التميّز",
+    "about.text1":"محترفة ديناميكية في الاستقبال، متعددة اللغات، أمتلك أكثر من 6 سنوات من الخبرة في إدارة تدفق العملاء وعمليات الصندوق في بيئات ذات حركة مكثفة.",
+    "about.text2":"معروفة بتميّزي في العلاقات الإنسانية ودقتي التنظيمية وقدرتي على التكيّف السريع، أجمع بين روح الخدمة والإتقان التقني لضمان تجربة عملاء مثالية.",
+    "about.quote":"« الاستقبال ليس مجرد مهنة، بل فنٌّ — فنُّ جعل الآخرين يشعرون بالراحة بأي لغة. »",
+    "about.stat1":"سنوات خبرة","about.stat2":"لغات","about.stat3":"دول",
+    "skills.label":"المهارات","skills.title":"الخبرات والكفاءات","skills.langTitle":"اللغات",
+    "experience.label":"الخبرات","experience.title":"المسار المهني",
+    "education.label":"التعليم","education.title":"الشهادات والتكوين",
+    "achievements.label":"المميزات","achievements.title":"ما يميزني",
+    "contact.label":"التواصل","contact.title":"لنعمل معاً",
+    "contact.sub":"متاحة لفرص جديدة في منطقة إيل-دو-فرانس",
+    "contact.emailLabel":"البريد الإلكتروني","contact.phoneLabel":"الهاتف",
+    "contact.locationLabel":"الموقع","contact.mobilityLabel":"التنقل",
+    "contact.mobility":"متنقلة في إيل-دو-فرانس · رخصة سياقة",
+    "contact.form.name":"اسمك","contact.form.email":"بريدك الإلكتروني",
+    "contact.form.message":"رسالتك","contact.form.send":"إرسال الرسالة",
+    "footer.rights":"جميع الحقوق محفوظة"
+  }
+};
+
+/* ──────── SKILLS DATA ──────── */
+const skillsData = {
+  fr:[
+    {name:"Accueil & Relation Client",level:95,icon:"◈",tags:["Accueil multilingue","Conciergerie","Gestion réclamations","Fidélisation","Conseil produit"]},
+    {name:"Gestion & Organisation",level:90,icon:"◉",tags:["Planification","Coordination inter-services","Gestion flux tendu","Tenue caisse"]},
+    {name:"Techniques & Financières",level:88,icon:"◆",tags:["Encaissements complexes","Facturation","Logiciels PMS","Reporting"]},
+    {name:"Qualité & Conformité",level:92,icon:"◇",tags:["Normes HACCP","Procédures qualité","Gestion stocks","Propreté"]}
+  ],
+  en:[
+    {name:"Hospitality & Customer Relations",level:95,icon:"◈",tags:["Multilingual welcome","Concierge service","Complaint handling","Loyalty building","Product advice"]},
+    {name:"Management & Organisation",level:90,icon:"◉",tags:["Booking planning","Inter-department coordination","High-flow management","Cash handling"]},
+    {name:"Technical & Financial",level:88,icon:"◆",tags:["Complex transactions","Invoicing","PMS software","Treasury reporting"]},
+    {name:"Quality & Compliance",level:92,icon:"◇",tags:["HACCP standards","Quality procedures","Stock management","Cleanliness"]}
+  ],
+  ar:[
+    {name:"الاستقبال والعلاقة بالعملاء",level:95,icon:"◈",tags:["الاستقبال متعدد اللغات","خدمة الكونسيرج","معالجة الشكاوى","برامج الولاء","نصائح المنتجات"]},
+    {name:"الإدارة والتنظيم",level:90,icon:"◉",tags:["تخطيط الحجوزات","التنسيق بين الأقسام","إدارة التدفق","إدارة الصندوق"]},
+    {name:"التقني والمالي",level:88,icon:"◆",tags:["عمليات الدفع المعقدة","الفوترة","برامج PMS","التقارير المالية"]},
+    {name:"الجودة والامتثال",level:92,icon:"◇",tags:["معايير HACCP","إجراءات الجودة","إدارة المخزون","النظافة"]}
+  ]
+};
+
+const langsData = [
+  {name:{fr:"Arabe",en:"Arabic",ar:"العربية"},level:{fr:"Langue maternelle",en:"Mother tongue",ar:"اللغة الأم"},dots:5,flag:"🌙"},
+  {name:{fr:"Français",en:"French",ar:"الفرنسية"},level:{fr:"Courant",en:"Fluent",ar:"طليقة"},dots:5,flag:"🇫🇷"},
+  {name:{fr:"Italien",en:"Italian",ar:"الإيطالية"},level:{fr:"Courant",en:"Fluent",ar:"طليقة"},dots:4,flag:"🇮🇹"},
+  {name:{fr:"Anglais",en:"English",ar:"الإنجليزية"},level:{fr:"Intermédiaire",en:"Intermediate",ar:"متوسطة"},dots:3,flag:"🇬🇧"}
+];
+
+/* ──────── EXPERIENCE DATA ──────── */
+const expData = {
+  fr:[
+    {role:"Réceptionniste & Logistique",company:"Logis Hôtel-Restaurant",loc:"Verrières-le-Buisson (91)",period:"Oct 2025 – Présent",current:true,
+     points:["Accueil physique & téléphonique multilingue FR/IT/EN, conciergerie personnalisée","Optimisation planning réservations, coordination étages/restauration en temps réel","Gestion financière complète : facturation, encaissements complexes, clôtures caisse"]},
+    {role:"Hôtesse de Caisse",company:"Boucherie des Écoles",loc:"Paris 14e (75)",period:"Juin 2020 – Déc 2024",current:false,
+     points:["Autonomie totale pôle caisse : encaissements, fonds de caisse, équilibrage journalier","Accueil personnalisé, conseil produit, développement actif fichier fidélité","Application rigoureuse normes HACCP, maintien zone vente aux standards qualité"]},
+    {role:"Caissière Polyvalente",company:"McDonald's",loc:"Lecco, Italie",period:"Oct 2018 – Mars 2020",current:false,
+     points:["Prise commande & encaissement flux tendu : gestion du stress, rapidité d'exécution","Maîtrise protocoles qualité internationaux et standards de service multiculturels"]}
+  ],
+  en:[
+    {role:"Receptionist & Logistics",company:"Logis Hôtel-Restaurant",loc:"Verrières-le-Buisson (91)",period:"Oct 2025 – Present",current:true,
+     points:["Multilingual in-person & phone reception (FR/IT/EN), personalised concierge service","Booking schedule optimisation, real-time floors/restaurant coordination","Full financial management: invoicing, complex cash transactions, daily closing"]},
+    {role:"Checkout Hostess",company:"Boucherie des Écoles",loc:"Paris 14th (75)",period:"Jun 2020 – Dec 2024",current:false,
+     points:["Full autonomy over the checkout: transactions, cash float, daily balancing","Personalised welcome, product advice, active loyalty programme development","Strict HACCP compliance, maintaining sales area to quality standards"]},
+    {role:"Polyvalent Cashier",company:"McDonald's",loc:"Lecco, Italy",period:"Oct 2018 – Mar 2020",current:false,
+     points:["Order taking & high-volume cash handling: stress management, rapid execution","Mastery of international quality protocols and multicultural service standards"]}
+  ],
+  ar:[
+    {role:"موظفة استقبال ولوجستيك",company:"Logis Hôtel-Restaurant",loc:"فيريير-لو-بويسون (91)",period:"أكتوبر 2025 – حتى الآن",current:true,
+     points:["الاستقبال الشخصي والهاتفي متعدد اللغات (FR/IT/EN) وخدمة الكونسيرج الشخصية","تحسين جدول الحجوزات والتنسيق الفوري بين الطوابق والمطعم","الإدارة المالية الكاملة: الفوترة والتحصيل المعقد وإغلاق الصندوق اليومي"]},
+    {role:"مضيفة صندوق",company:"Boucherie des Écoles",loc:"باريس الدائرة 14 (75)",period:"يونيو 2020 – ديسمبر 2024",current:false,
+     points:["استقلالية تامة في إدارة الصندوق: التحصيل والرصيد النقدي والتوازن اليومي","الاستقبال الشخصي وتقديم المشورة حول المنتجات وتطوير برامج الولاء","تطبيق صارم لمعايير HACCP والحفاظ على منطقة البيع وفق معايير الجودة"]},
+    {role:"أمينة صندوق متعددة المهام",company:"McDonald's",loc:"ليكو، إيطاليا",period:"أكتوبر 2018 – مارس 2020",current:false,
+     points:["استقبال الطلبات والتحصيل في ظروف عمل مكثفة: إدارة الضغط والسرعة في التنفيذ","إتقان بروتوكولات الجودة الدولية ومعايير الخدمة متعددة الثقافات"]}
+  ]
+};
+
+/* ──────── EDUCATION DATA ──────── */
+const eduData = {
+  fr:[
+    {degree:"Certification HACCP",school:"Hygiène alimentaire",year:"2020",desc:"Maîtrise des normes d'hygiène et sécurité alimentaire en environnement professionnel"},
+    {degree:"Formation Caisse & Gestion de Fonds",school:"Formation professionnelle",year:"2020",desc:"Gestion des encaissements, fonds de caisse et clôtures journalières"},
+    {degree:"Formation Accueil & Relation Client Premium",school:"Formation professionnelle",year:"2019",desc:"Excellence relationnelle et protocoles d'accueil haut de gamme"},
+    {degree:"Sensibilisation Gestion des Conflits",school:"Formation professionnelle",year:"2019",desc:"Techniques de désescalade et gestion des situations difficiles en front-office"}
+  ],
+  en:[
+    {degree:"HACCP Certification",school:"Food hygiene",year:"2020",desc:"Mastery of hygiene and food safety standards in a professional setting"},
+    {degree:"Cash & Fund Management Training",school:"Professional training",year:"2020",desc:"Cash transactions, float management, and daily closing procedures"},
+    {degree:"Premium Customer Relations Training",school:"Professional training",year:"2019",desc:"Relationship excellence and high-end hospitality protocols"},
+    {degree:"Conflict Management Awareness",school:"Professional training",year:"2019",desc:"De-escalation techniques and handling difficult situations at front-office"}
+  ],
+  ar:[
+    {degree:"شهادة HACCP",school:"النظافة الغذائية",year:"2020",desc:"إتقان معايير النظافة وسلامة الغذاء في البيئة المهنية"},
+    {degree:"تكوين في إدارة الصندوق والأموال",school:"تكوين مهني",year:"2020",desc:"إدارة عمليات التحصيل والرصيد النقدي وإجراءات الإغلاق اليومي"},
+    {degree:"تكوين في الاستقبال والعلاقة بالعملاء",school:"تكوين مهني",year:"2019",desc:"التميز في العلاقات الإنسانية وبروتوكولات الاستقبال الراقي"},
+    {degree:"تحسيس بإدارة النزاعات",school:"تكوين مهني",year:"2019",desc:"تقنيات التهدئة والتعامل مع المواقف الصعبة في الاستقبال"}
+  ]
+};
+
+/* ──────── ACHIEVEMENTS DATA ──────── */
+const achData = {
+  fr:[
+    {icon:"🌐",title:"Quadrilingue FR · IT · AR · EN",desc:"Capacité à servir une clientèle internationale dans sa langue, créant une connexion authentique et un service personnalisé haut de gamme."},
+    {icon:"⚡",title:"Gestion Flux Tendu",desc:"6 ans d'expérience dans des environnements à fort trafic, avec une capacité prouvée à maintenir la qualité de service sous pression."},
+    {icon:"💼",title:"Double Expertise Hôtel & Retail",desc:"Maîtrise simultanée de l'accueil hôtelier (PMS, conciergerie) et de la gestion financière (encaissements, clôtures, reporting)."},
+    {icon:"🌍",title:"Mobilité & Adaptabilité",desc:"Expériences en France et en Italie, démontrant une adaptabilité multiculturelle et une ouverture internationale rare dans le secteur."}
+  ],
+  en:[
+    {icon:"🌐",title:"Quadrilingual FR · IT · AR · EN",desc:"Ability to serve international clients in their native language, creating an authentic connection and a premium personalised experience."},
+    {icon:"⚡",title:"High-Volume Operations",desc:"6 years in high-traffic environments with a proven ability to maintain service quality under pressure."},
+    {icon:"💼",title:"Dual Hospitality & Retail Expertise",desc:"Simultaneous mastery of hotel reception (PMS, concierge) and financial management (transactions, closings, reporting)."},
+    {icon:"🌍",title:"Mobility & Adaptability",desc:"Experience across France and Italy demonstrating multicultural adaptability and international openness rare in the field."}
+  ],
+  ar:[
+    {icon:"🌐",title:"متحدثة بأربع لغات: FR · IT · AR · EN",desc:"القدرة على خدمة العملاء الدوليين بلغتهم الأم، مما يخلق تواصلاً حقيقياً وتجربة شخصية راقية."},
+    {icon:"⚡",title:"إدارة العمل المكثف",desc:"6 سنوات في بيئات العمل ذات الحركة المكثفة مع قدرة مثبتة على الحفاظ على جودة الخدمة تحت الضغط."},
+    {icon:"💼",title:"خبرة مزدوجة في الفندقة والتجزئة",desc:"إتقان متزامن لاستقبال الفنادق (PMS، الكونسيرج) وإدارة الأموال (التحصيل، الإغلاق، التقارير)."},
+    {icon:"🌍",title:"التنقل والتكيف",desc:"تجارب في فرنسا وإيطاليا تُجسّد قدرة نادرة على التكيف مع الثقافات المختلفة والانفتاح الدولي."}
+  ]
+};
+
+const aboutTagsData = {
+  fr:["Résistance au stress","Adaptabilité multiculturelle","Rigueur","Esprit d'équipe","Autonomie","Sens du détail"],
+  en:["Stress resilience","Multicultural adaptability","Rigor","Team spirit","Autonomy","Attention to detail"],
+  ar:["مقاومة الضغط","التكيف متعدد الثقافات","الدقة","روح الفريق","الاستقلالية","الانتباه للتفاصيل"]
+};
+
+/* ──────── CURRENT LANG ──────── */
+let currentLang = 'fr';
+
+function setLang(lang){
+  currentLang = lang;
+  const html = document.documentElement;
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  // Update active button
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+  });
+
+  // Update all data-i18n text
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(T[lang] && T[lang][key]) el.innerHTML = T[lang][key];
+  });
+
+  // Update placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    if(T[lang] && T[lang][key]) el.setAttribute('placeholder', T[lang][key]);
+  });
+
+  // Re-render dynamic sections
+  renderAboutTags();
+  renderSkills();
+  renderLangs();
+  renderTimeline();
+  renderEdu();
+  renderAch();
+  triggerSkillBars();
+}
+
+/* ──────── RENDER FUNCTIONS ──────── */
+function renderAboutTags(){
+  const c = document.getElementById('aboutTags');
+  const tags = aboutTagsData[currentLang] || aboutTagsData.fr;
+  c.innerHTML = tags.map(t=>`<span class="tag">${t}</span>`).join('');
+}
+
+function renderSkills(){
+  const c = document.getElementById('skillsGrid');
+  const data = skillsData[currentLang] || skillsData.fr;
+  c.innerHTML = data.map((s,i)=>`
+    <div class="skill-card reveal${i>1?' reveal-delay-2':''}">
+      <div class="skill-card-header">
+        <div class="skill-icon">${s.icon}</div>
+        <div class="skill-card-name">${s.name}</div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label">
+          <span>${s.name}</span><span>${s.level}%</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="${s.level}"></div></div>
+      </div>
+      <div class="skill-tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function renderLangs(){
+  const c = document.getElementById('langGrid');
+  c.innerHTML = langsData.map(l=>{
+    const dots = Array.from({length:5},(_,i)=>`<div class="lang-dot${i<l.dots?'':' empty'}"></div>`).join('');
+    return `<div class="lang-card">
+      <div class="lang-flag">${l.flag}</div>
+      <div class="lang-info">
+        <div class="lang-name">${l.name[currentLang]||l.name.fr}</div>
+        <div class="lang-level">${l.level[currentLang]||l.level.fr}</div>
+        <div class="lang-dots">${dots}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderTimeline(){
+  const c = document.getElementById('timeline');
+  const data = expData[currentLang] || expData.fr;
+  c.innerHTML = data.map((e,i)=>`
+    <div class="timeline-item">
+      <div class="timeline-dot${e.current?' current':''}"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <h3 class="exp-role">${e.role}</h3>
+          <span class="exp-badge${e.current?' current':''}">${e.period}</span>
+        </div>
+        <div class="exp-company">${e.company}</div>
+        <div class="exp-meta">
+          <span>📍 ${e.loc}</span>
+        </div>
+        <ul class="exp-points">${e.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function renderEdu(){
+  const c = document.getElementById('eduGrid');
+  const data = eduData[currentLang] || eduData.fr;
+  c.innerHTML = data.map(e=>`
+    <div class="edu-card reveal">
+      <div class="edu-year">${e.year}</div>
+      <div class="edu-degree">${e.degree}</div>
+      <div class="edu-school">${e.school}</div>
+      <div class="edu-desc">${e.desc}</div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function renderAch(){
+  const c = document.getElementById('achGrid');
+  const data = achData[currentLang] || achData.fr;
+  c.innerHTML = data.map((a,i)=>`
+    <div class="ach-card reveal reveal-delay-${i%2+1}">
+      <div class="ach-icon">${a.icon}</div>
+      <h3 class="ach-title">${a.title}</h3>
+      <p class="ach-desc">${a.desc}</p>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function triggerSkillBars(){
+  setTimeout(()=>{
+    document.querySelectorAll('.skill-bar-fill').forEach(bar=>{
+      bar.style.width = bar.getAttribute('data-level')+'%';
+    });
+  },300);
+}
+
+/* ──────── INTERSECTION OBSERVER ──────── */
+function observeReveal(){
+  const els = document.querySelectorAll('.reveal:not(.visible), .timeline-item:not(.visible)');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        // animate skill bars when in view
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar=>{
+          bar.style.width = bar.getAttribute('data-level')+'%';
+        });
+      }
+    });
+  },{threshold:0.12});
+  els.forEach(el=>obs.observe(el));
+}
+
+/* ──────── NAV SCROLL ──────── */
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  nav.style.borderBottomColor = window.scrollY>50?'rgba(201,169,110,0.25)':'rgba(201,169,110,0.18)';
+});
+
+/* ──────── HAMBURGER ──────── */
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+
+/* ──────── FORM ──────── */
+function handleForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const origText = btn.innerHTML;
+  btn.innerHTML = currentLang==='ar'?'✓ تم الإرسال':currentLang==='en'?'✓ Sent!':'✓ Envoyé !';
+  btn.style.background='#4CAF50';
+  setTimeout(()=>{btn.innerHTML=origText;btn.style.background='';},3000);
+  e.target.reset();
+}
+
+/* ──────── INIT ──────── */
+setLang('fr');
+observeReveal();
+</script>
+</body>
+</html>
